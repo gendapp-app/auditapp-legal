@@ -461,3 +461,9 @@ p { margin: 0; }
 .estado.conforme { background: var(--verde); } .estado.menor { background: var(--ambar); color: #3A2A00; }
 .estado.mayor { background: var(--rojo); } .estado.mejora { background: var(--azul-medio); } .estado.na { background: var(--gris); }
 .pagina .estado { display: inline-block; white-space: nowrap; }
+
+/* Paso 4 de la portada (12/2026): renglón de la Política debajo del título, enlace del pie y la página mínima de inicio.html. */
+.portada .a-politica { font-size: .9rem; color: var(--tinta-2); margin-top: -4px; }
+.portada .a-politica a, .legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.portada .a-politica a:hover, .legal a:hover { color: var(--azul-medio); }
+.redirige { min-height: 60vh; display: grid; place-items: center; padding: 24px; text-align: center; }
