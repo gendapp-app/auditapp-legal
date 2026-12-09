@@ -125,3 +125,23 @@
     }, 5500);
   }
 })();
+
+/* El recorrido de la portada: la línea se llena a medida que se baja y cada nodo se enciende cuando la línea llega a su
+   paso. Sin esto (sin JavaScript o con "reducir movimiento") se ve completo y quieto. */
+(function () {
+  var r = document.querySelector(".recorrido");
+  if (!r || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var pasos = r.querySelectorAll(".paso"), pedido = false;
+  r.classList.add("anima");
+  function actualizar() {
+    pedido = false;
+    var b = r.getBoundingClientRect(), punta = window.innerHeight * 0.62;
+    var avance = Math.max(0, Math.min(1, (punta - b.top) / Math.max(1, b.height)));
+    r.style.setProperty("--avance", avance.toFixed(3));
+    for (var i = 0; i < pasos.length; i++) pasos[i].classList.toggle("llego", pasos[i].getBoundingClientRect().top + 28 < punta);
+  }
+  function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(actualizar); } }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  actualizar();
+})();

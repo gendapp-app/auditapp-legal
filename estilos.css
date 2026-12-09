@@ -467,3 +467,93 @@ p { margin: 0; }
 .portada .a-politica a, .legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .portada .a-politica a:hover, .legal a:hover { color: var(--azul-medio); }
 .redirige { min-height: 60vh; display: grid; place-items: center; padding: 24px; text-align: center; }
+
+/* ===== Apertura de la web (14/12/2026): renglón "Nuevo", sección de la compu y el recorrido paso a paso ===== */
+
+/* Renglón "Nuevo" arriba del título de la portada. */
+.novedad { display: inline-flex; align-items: center; gap: 10px; width: fit-content; margin-bottom: 18px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--blanco); border: 1px solid #CBE8D3; box-shadow: var(--sombra); color: var(--tinta); text-decoration: none; font-size: .92rem; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+.novedad:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
+.novedad-rotulo { padding: 3px 10px; border-radius: 999px; background: var(--degrade); color: #fff; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.novedad svg { width: 16px; height: 16px; color: var(--verde); }
+
+/* Sección de la compu. En el celular: texto y después la captura; en pantallas anchas, lado a lado. */
+.compu { padding-top: 40px; }
+.compu .envoltura { display: grid; gap: 40px; align-items: center; }
+.compu-texto { display: grid; gap: 18px; }
+.compu-bajada { color: var(--tinta-2); font-size: 1.1rem; max-width: 52ch; }
+.compu-bajada b { color: var(--tinta); }
+.compu-lista { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+.compu-lista li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; background: var(--blanco); border: 1px solid var(--linea); box-shadow: 0 1px 2px rgba(13,27,42,.04); }
+.compu-lista .icono { width: 42px; height: 42px; border-radius: 13px; flex: 0 0 auto; }
+.compu-lista .icono svg { width: 22px; height: 22px; }
+.compu-lista strong { display: block; font-weight: 800; letter-spacing: -.01em; }
+.compu-lista li span:not(.icono) { color: var(--tinta-2); font-size: .97rem; }
+.compu-lista li:nth-child(3) .icono { background: var(--dorado-claro); color: var(--dorado); }
+.compu-lista li:nth-child(1) .icono { background: var(--verde-claro); color: var(--verde); }
+.compu-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+.sello-plan { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: var(--dorado-claro); color: #7A5A00; font-size: .88rem; font-weight: 800; border: 1px solid #F0DFB3; }
+.navegador { margin: 0; border-radius: 18px; background: var(--blanco); box-shadow: var(--sombra-alta); border: 1px solid var(--linea); overflow: hidden; }
+.navegador-barra { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #EEF2F7; border-bottom: 1px solid var(--linea); }
+.navegador-barra i { width: 10px; height: 10px; border-radius: 50%; background: #D3DAE3; }
+.navegador-barra span { margin-left: 10px; padding: 3px 12px; border-radius: 999px; background: var(--blanco); color: var(--tinta-2); font-size: .78rem; font-weight: 600; }
+.navegador-pantalla { aspect-ratio: 16 / 10; display: grid; }
+.navegador-pantalla img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.captura-lugar { display: grid; place-content: center; text-align: center; gap: 6px; margin: 14px; border: 2px dashed #C9D3DF; border-radius: 12px; color: var(--tinta-2); font-weight: 700; background: repeating-linear-gradient(135deg, #F8FAFC 0 14px, #F1F5F9 14px 28px); }
+.captura-lugar small { font-weight: 500; }
+@media (min-width: 900px) {
+  .compu .envoltura { grid-template-columns: 1fr 1.15fr; gap: 56px; }
+}
+
+/* El recorrido: una línea que se llena al bajar, con un nodo por paso. En el celular la línea va a la izquierda;
+   desde 900 px va al centro y los pasos se alternan a los dos lados. Sin JavaScript o con "reducir movimiento",
+   la línea está llena y todos los nodos encendidos. */
+.recorrido { --avance: 1; position: relative; list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 22px; }
+.recorrido::before, .recorrido::after { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 3px; border-radius: 3px; }
+.recorrido::before { background: #DCE4EE; }
+.recorrido::after { background: var(--degrade); background: linear-gradient(180deg, #1565C0, #1E8C6E 55%, #2FA84F); transform-origin: top; transform: scaleY(var(--avance)); }
+.paso { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+.nodo { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--azul); color: #fff; box-shadow: 0 0 0 6px var(--fondo), var(--sombra); transition: background .4s, color .4s, transform .4s; }
+.nodo svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.p-ia .nodo { background: var(--dorado); }
+.p-pdf .nodo { background: var(--rojo); }
+.p-seguimiento .nodo { background: #E06A00; }
+.p-compu .nodo { background: var(--verde); }
+.paso-cuerpo { display: grid; gap: 10px; padding: 18px 20px 20px; border-radius: 24px; background: var(--blanco); border: 1px solid var(--linea); box-shadow: var(--sombra); }
+.paso-cuerpo h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.paso-cuerpo p { color: var(--tinta-2); }
+.p-ia .paso-cuerpo { background: linear-gradient(150deg, #FFF8E6 0%, #FFFFFF 70%); border-color: #F0DFB3; }
+.p-compu .paso-cuerpo { background: linear-gradient(120deg, var(--verde-claro) 0%, #FFFFFF 75%); border-color: #CBE8D3; }
+.paso-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.paso-extra .onda-grande { flex: 0 0 120px; height: 28px; }
+.chip-paso { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--azul-claro); color: var(--azul); font-size: .82rem; font-weight: 700; }
+.chip-paso svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.chip-paso.verde { background: var(--verde-claro); color: var(--verde); }
+.chip-paso.morado { background: var(--morado-claro); color: var(--morado); }
+.enlace-compu { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-weight: 800; color: var(--verde); text-decoration: none; }
+.enlace-compu svg { width: 18px; height: 18px; transition: transform .2s; }
+.enlace-compu:hover svg { transform: translateX(3px); }
+/* Con movimiento: el nodo se enciende cuando la línea llega a su paso. */
+.recorrido.anima::after { transition: transform .15s linear; }
+.recorrido.anima .paso:not(.llego) .nodo { background: var(--blanco); color: #9AA8B8; box-shadow: 0 0 0 6px var(--fondo), inset 0 0 0 2px #DCE4EE; transform: scale(.92); }
+@media (min-width: 900px) {
+  .recorrido { gap: 8px; }
+  .recorrido::before, .recorrido::after { left: calc(50% - 1.5px); }
+  .paso { grid-template-columns: 1fr 72px 1fr; gap: 0 28px; }
+  .nodo { grid-column: 2; grid-row: 1; justify-self: center; margin-top: 6px; }
+  .paso-cuerpo { grid-row: 1; max-width: 460px; }
+  .paso:nth-child(odd) .paso-cuerpo { grid-column: 1; justify-self: end; }
+  .paso:nth-child(even) .paso-cuerpo { grid-column: 3; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recorrido::after, .nodo, .novedad { transition: none !important; }
+}
+/* Celular: nodos más chicos (más ancho para las tarjetas) y la flecha del enlace pegada al texto. */
+@media (max-width: 899px) {
+  .paso { grid-template-columns: 44px 1fr; gap: 12px; }
+  .nodo { width: 44px; height: 44px; box-shadow: 0 0 0 5px var(--fondo), var(--sombra); }
+  .nodo svg { width: 22px; height: 22px; }
+  .recorrido::before, .recorrido::after { left: 20.5px; top: 22px; bottom: 22px; }
+  .paso-cuerpo { padding: 16px 16px 18px; }
+}
+.enlace-compu { display: inline; }
+.enlace-compu svg { display: inline-block; vertical-align: -3px; margin-left: 6px; }
