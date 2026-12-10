@@ -140,14 +140,23 @@
         <span class="sello-plan">Incluida en Básico y Pro</span>
       </div>
     </div>
-    <figure class="navegador" data-aparece>
-      <div class="navegador-barra" aria-hidden="true"><i></i><i></i><i></i><span>app.auditapp.com.ar</span></div>
-      <div class="navegador-pantalla">
-        <!-- CAPTURA DE LA WEB: la elige Miguel. Va en imagenes/captura-web.jpg (unos 1600 × 1000) y reemplaza este recuadro:
-             <img src="imagenes/captura-web.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="AuditApp en la compu: …"> -->
-        <div class="captura-lugar">Lugar para la captura de la web<br><small>imagenes/captura-web.jpg · unos 1600 × 1000</small></div>
-      </div>
-    </figure>
+    <div class="carrusel carrusel-compu" role="region" aria-roledescription="carrusel" aria-label="AuditApp en la compu" data-aparece>
+      <figure class="navegador">
+        <div class="navegador-barra" aria-hidden="true"><i></i><i></i><i></i><span>app.auditapp.com.ar</span></div>
+        <div class="navegador-pantalla pistas">
+          <div class="diapo" role="group" aria-roledescription="pantalla" aria-label="1 de 3: acciones correctivas">
+            <img src="imagenes/captura-web-acciones.jpg" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" alt="Acciones correctivas en la compu: la lista con las vencidas en rojo y, al lado, una abierta con su foto, el responsable y el plazo.">
+          </div>
+          <div class="diapo" role="group" aria-roledescription="pantalla" aria-label="2 de 3: el inicio">
+            <img src="imagenes/captura-web-inicio.jpg" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" alt="Inicio de AuditApp en la compu: acciones pendientes y vencidas, las que vencen en 7 días, la agenda y los últimos informes.">
+          </div>
+          <div class="diapo" role="group" aria-roledescription="pantalla" aria-label="3 de 3: un informe">
+            <img src="imagenes/captura-web-informe.jpg" width="1600" height="1000" loading="lazy" decoding="async" draggable="false" alt="Un informe en la compu: el cumplimiento, el avance por sección y cada hallazgo con su foto, la acción correctiva y el plazo.">
+          </div>
+        </div>
+      </figure>
+      <div class="puntos" hidden></div>
+    </div>
   </div>
 </section>
 

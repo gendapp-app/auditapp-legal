@@ -25,10 +25,9 @@
 /* Carrusel de la portada: pasa solo cada 5,5 s, se pausa con el mouse encima, con el foco adentro o al
    tocarlo (vuelve a pasar solo 10 s después del último toque), se desliza con el dedo (deslizamiento del
    navegador) y se arrastra con el mouse, con puntitos abajo. Solo pasa solo si se ve en pantalla y la
-   pestaña está a la vista; con "reducir movimiento" no pasa solo y cambia sin animación. */
-(function () {
-  var carrusel = document.querySelector(".carrusel");
-  if (!carrusel) return;
+   pestaña está a la vista; con "reducir movimiento" no pasa solo y cambia sin animación. Vale para cada
+   carrusel de la página (el del teléfono y el de las capturas de la compu). */
+Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (carrusel) {
   var pista = carrusel.querySelector(".pistas"), diapos = pista.children, n = diapos.length, puntos = carrusel.querySelector(".puntos");
   if (n < 2) return;
   var quieto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -124,7 +123,7 @@
       ir((actual + 1) % n);
     }, 5500);
   }
-})();
+});
 
 /* El recorrido de la portada: la línea se llena a medida que se baja y cada nodo se enciende cuando la línea llega a su
    paso. Sin esto (sin JavaScript o con "reducir movimiento") se ve completo y quieto. */
