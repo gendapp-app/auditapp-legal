@@ -118,8 +118,8 @@ p { margin: 0; }
   color: #7A5A06; background: rgba(255,244,214,.85); border: 1px solid #EED9A2; padding: 6px 14px 6px 10px; border-radius: 999px;
 }
 .pastilla svg { width: 15px; height: 15px; color: var(--dorado); }
-/* Un poco más chico que al principio (pedido de Miguel, 11/12/2026). */
-.portada h1 { font-size: clamp(2.2rem, 9.2vw, 4.3rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.03; }
+/* Más chico que al principio (pedidos de Miguel del 11/12/2026). */
+.portada h1 { font-size: clamp(1.95rem, 8vw, 3.6rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.03; }
 .portada .bajada { font-size: clamp(1.05rem, 3.6vw, 1.2rem); font-weight: 600; color: var(--tinta); opacity: .78; max-width: 40ch; line-height: 1.5; }
 .portada .detalle { font-size: clamp(1.02rem, 3.4vw, 1.12rem); color: var(--tinta-2); max-width: 46ch; }
 .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
@@ -464,9 +464,8 @@ p { margin: 0; }
 .pagina .estado { display: inline-block; white-space: nowrap; }
 
 /* Paso 4 de la portada (12/2026): renglón de la Política debajo del título, enlace del pie y la página mínima de inicio.html. */
-.portada .a-politica { font-size: .9rem; color: var(--tinta-2); margin-top: -4px; }
-.portada .a-politica a, .legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.portada .a-politica a:hover, .legal a:hover { color: var(--azul-medio); }
+.legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.legal a:hover { color: var(--azul-medio); }
 .redirige { min-height: 60vh; display: grid; place-items: center; padding: 24px; text-align: center; }
 
 /* ===== Apertura de la web (14/12/2026): renglón "Nuevo", sección de la compu y el recorrido paso a paso ===== */
@@ -515,14 +514,21 @@ p { margin: 0; }
 .recorrido { --avance: 1; position: relative; list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 22px; }
 .recorrido::before, .recorrido::after { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 3px; border-radius: 3px; }
 .recorrido::before { background: #DCE4EE; }
-.recorrido::after { background: var(--degrade); background: linear-gradient(180deg, #1565C0, #1E8C6E 55%, #2FA84F); transform-origin: top; transform: scaleY(var(--avance)); }
+/* La línea que se llena, con los mismos 6 colores de los nodos: movimiento.js pone cada corte (--g1 a --g6) a la altura
+   de su nodo; sin JavaScript, repartidos parejo. */
+.recorrido { --g1: 0%; --g2: 20%; --g3: 40%; --g4: 60%; --g5: 80%; --g6: 100%; }
+.recorrido::after { background: linear-gradient(180deg, #1565C0 var(--g1), #1873A2 var(--g2), #1C8184 var(--g3), #208F6B var(--g4), #279C5D var(--g5), #2FA84F var(--g6)); transform-origin: top; transform: scaleY(var(--avance)); }
 .paso { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
 .nodo { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--azul); color: #fff; box-shadow: 0 0 0 6px var(--fondo), var(--sombra); transition: background .4s, color .4s, transform .4s; }
 .nodo svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.p-ia .nodo { background: var(--dorado); }
-.p-pdf .nodo { background: var(--rojo); }
-.p-seguimiento .nodo { background: #E06A00; }
-.p-compu .nodo { background: var(--verde); }
+/* Los nodos, en el mismo degradé de la marca que la línea (azul → verde, --degrade): cada uno con el color del degradé
+   en su lugar (0, 20, 40, 60, 80 y 100 %), para que el recorrido avance hacia el verde (pedido de Miguel, 11/12/2026). */
+.paso:nth-child(1) .nodo { background: #1565C0; }
+.paso:nth-child(2) .nodo { background: #1873A2; }
+.paso:nth-child(3) .nodo { background: #1C8184; }
+.paso:nth-child(4) .nodo { background: #208F6B; }
+.paso:nth-child(5) .nodo { background: #279C5D; }
+.paso:nth-child(6) .nodo { background: #2FA84F; }
 .paso-cuerpo { display: grid; gap: 10px; padding: 18px 20px 20px; border-radius: 24px; background: var(--blanco); border: 1px solid var(--linea); box-shadow: var(--sombra); }
 .paso-cuerpo h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
 .paso-cuerpo p { color: var(--tinta-2); }

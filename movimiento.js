@@ -146,3 +146,25 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (c
   window.addEventListener("resize", pedir);
   actualizar();
 })();
+
+/* Los cortes del degradé de la línea del recorrido, a la altura de cada nodo: así la línea pasa por cada nodo con su mismo
+   color (estilos.css, --g1 a --g6). Corre también con "reducir movimiento" (no anima nada). */
+(function () {
+  var r = document.querySelector(".recorrido");
+  if (!r || !window.getComputedStyle) return;
+  function ubicar() {
+    var linea = getComputedStyle(r, "::after"), arriba = parseFloat(linea.top), alto = parseFloat(linea.height);
+    if (!(alto > 0)) return;
+    // Con offsetTop (el lugar en la página, sin los movimientos de la animación de aparecer ni la escala del nodo apagado).
+    var pasos = r.querySelectorAll(".paso");
+    for (var i = 0; i < pasos.length && i < 6; i++) {
+      var nodo = pasos[i].querySelector(".nodo");
+      if (!nodo) continue;
+      var centro = pasos[i].offsetTop + nodo.offsetTop + nodo.offsetHeight / 2 - arriba;
+      r.style.setProperty("--g" + (i + 1), (Math.max(0, Math.min(1, centro / alto)) * 100).toFixed(2) + "%");
+    }
+  }
+  window.addEventListener("resize", ubicar);
+  window.addEventListener("load", ubicar);
+  ubicar();
+})();
