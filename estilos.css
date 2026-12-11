@@ -118,7 +118,8 @@ p { margin: 0; }
   color: #7A5A06; background: rgba(255,244,214,.85); border: 1px solid #EED9A2; padding: 6px 14px 6px 10px; border-radius: 999px;
 }
 .pastilla svg { width: 15px; height: 15px; color: var(--dorado); }
-.portada h1 { font-size: clamp(2.5rem, 10.5vw, 5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.03; }
+/* Un poco más chico que al principio (pedido de Miguel, 11/12/2026). */
+.portada h1 { font-size: clamp(2.2rem, 9.2vw, 4.3rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.03; }
 .portada .bajada { font-size: clamp(1.05rem, 3.6vw, 1.2rem); font-weight: 600; color: var(--tinta); opacity: .78; max-width: 40ch; line-height: 1.5; }
 .portada .detalle { font-size: clamp(1.02rem, 3.4vw, 1.12rem); color: var(--tinta-2); max-width: 46ch; }
 .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
@@ -538,6 +539,12 @@ p { margin: 0; }
 .enlace-compu:hover svg { transform: translateX(3px); }
 /* Con movimiento: el nodo se enciende cuando la línea llega a su paso. */
 .recorrido.anima::after { transition: transform .15s linear; }
+/* La línea va por detrás de los nodos: cada paso es su propia capa (la animación de aparecer le pone un transform), y
+   sin esto la línea se dibujaba encima. Y termina en el último nodo: un trazo del color del fondo la tapa desde el
+   centro del último nodo hacia abajo (pedido de Miguel, 11/12/2026). */
+.recorrido::before, .recorrido::after { z-index: 0; }
+.paso { z-index: 1; }
+.paso:last-child::after { content: ""; position: absolute; z-index: 0; left: 24px; width: 9px; top: 28px; bottom: 0; background: var(--fondo); }
 .recorrido.anima .paso:not(.llego) .nodo { background: var(--blanco); color: #9AA8B8; box-shadow: 0 0 0 6px var(--fondo), inset 0 0 0 2px #DCE4EE; transform: scale(.92); }
 @media (min-width: 900px) {
   .recorrido { gap: 8px; }
@@ -547,6 +554,7 @@ p { margin: 0; }
   .paso-cuerpo { grid-row: 1; max-width: 460px; }
   .paso:nth-child(odd) .paso-cuerpo { grid-column: 1; justify-self: end; }
   .paso:nth-child(even) .paso-cuerpo { grid-column: 3; justify-self: start; }
+  .paso:last-child::after { left: calc(50% - 4.5px); top: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .recorrido::after, .nodo, .novedad { transition: none !important; }
@@ -557,6 +565,7 @@ p { margin: 0; }
   .nodo { width: 44px; height: 44px; box-shadow: 0 0 0 5px var(--fondo), var(--sombra); }
   .nodo svg { width: 22px; height: 22px; }
   .recorrido::before, .recorrido::after { left: 20.5px; top: 22px; bottom: 22px; }
+  .paso:last-child::after { left: 17.5px; top: 22px; }
   .paso-cuerpo { padding: 16px 16px 18px; }
 }
 .enlace-compu { display: inline; }

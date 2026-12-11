@@ -135,7 +135,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".carrusel"), function (c
   function actualizar() {
     pedido = false;
     var b = r.getBoundingClientRect(), punta = window.innerHeight * 0.62;
-    var avance = Math.max(0, Math.min(1, (punta - b.top) / Math.max(1, b.height)));
+    // La línea va de 28 px debajo del borde de arriba a 28 px antes del de abajo: se llena a la par de los nodos (que se
+    // encienden cuando la punta pasa 28 px debajo de su borde), así llega al último cuando se enciende.
+    var avance = Math.max(0, Math.min(1, (punta - b.top - 28) / Math.max(1, b.height - 56)));
     r.style.setProperty("--avance", avance.toFixed(3));
     for (var i = 0; i < pasos.length; i++) pasos[i].classList.toggle("llego", pasos[i].getBoundingClientRect().top + 28 < punta);
   }
