@@ -40,7 +40,7 @@
 <div class="pagina pagina-legal">
 <header>
   <h1>AuditApp — Eliminación de cuenta y datos</h1>
-  <p>Última actualización: 3 de diciembre de 2026</p>
+  <p>Última actualización: 28 de diciembre de 2026</p>
   <p>Responsable: Miguel Ernesto Camarero · Contacto: <a href="mailto:contacto@auditapp.com.ar" style="color:#fff;">contacto@auditapp.com.ar</a></p>
 </header>
 
@@ -87,8 +87,9 @@
       <li>Los recordatorios y notificaciones asociados a sus clientes.</li>
       <li>Las copias temporales de plantillas importadas con IA y de Recorridos por voz (el resultado armado por la IA y su copia para diagnóstico; solo texto, nunca audio). Si no se borraran antes, se borran solas a los 7 días.</li>
       <li>Las estadísticas de uso (cantidad de informes generados y días en que se abrió la app).</li>
+      <li>Los números de los informes eliminados y las plantillas marcadas como favoritas.</li>
       <li>El nombre y el correo electrónico se quitan de la lista de envíos de correos (Brevo), sección 2.12 de la Política de Privacidad.</li>
-      <li>Si se elimina desde la app, también se borra del teléfono un Recorrido por voz que estuviera sin terminar, con su audio.</li>
+      <li>Si se elimina desde la app, también se borran del teléfono un Recorrido por voz que estuviera sin terminar, con su audio, y la auditoría de práctica, con sus fotografías.</li>
       <li>Todas las fotografías guardadas en la nube (Firebase Storage): foto de perfil, firmas, logos, fotos de clientes y, si tuvo un plan pago, las fotografías de auditorías, cierres, seguimientos y capacitaciones, y los informes en PDF y las constancias de cierre guardados en la nube; y el registro de la nube de la cuenta (cuántos archivos tenía, cuánto ocupaban y hasta cuándo tuvo plan).</li>
       <li>La cuenta de autenticación en sí (Firebase Authentication). Tras la eliminación, el usuario no puede volver a acceder a los datos anteriores; si inicia sesión nuevamente con la misma cuenta de Google, AuditApp le crea un perfil completamente nuevo y vacío.</li>
     </ul>
@@ -97,7 +98,7 @@
   <section>
     <h2>4. Qué datos no se ven afectados</h2>
     <p>Las fotografías que la app guarda en el almacenamiento interno del dispositivo (y, si estaba habilitado, en la carpeta "AuditApp" de la galería) no se borran al eliminar la cuenta: siguen en el teléfono hasta que el usuario desinstale la app o las borre manualmente desde el almacenamiento o la galería. Las copias de esas fotografías en la nube sí se borran (sección 3). Las fotografías enviadas a la función de inteligencia artificial se procesan de forma transitoria y no se almacenan, y el audio del Recorrido por voz se envía solo para armar la auditoría y no se guarda en nuestros servidores.</p>
-    <p><strong>Registros de uso de la función de inteligencia artificial.</strong> Para limitar la prueba gratuita de la función de IA y evitar abusos, nuestro servidor conserva, aun después de eliminar la cuenta, el identificador interno de la cuenta eliminada, un identificador anonimizado del dispositivo (hash irreversible, no el identificador original) y la cantidad de usos de IA realizados (y de intentos del día que no dieron un resultado válido). Estos registros no contienen textos, fotografías ni datos de clientes o auditorías, y se usan únicamente para impedir que la prueba gratuita se repita creando cuentas nuevas en el mismo dispositivo. Para solicitar su eliminación, escribir a <a href="mailto:contacto@auditapp.com.ar">contacto@auditapp.com.ar</a>.</p>
+    <p><strong>Registros de uso de la función de inteligencia artificial.</strong> Para limitar la prueba gratuita de la función de IA y evitar abusos, nuestro servidor conserva, aun después de eliminar la cuenta, el identificador interno de la cuenta eliminada, un identificador anonimizado del dispositivo (hash irreversible, no el identificador original) y la cantidad de usos de IA realizados (y de intentos del día que no dieron un resultado válido), y la fecha en que se usó el resumen de regalo de la primera auditoría, con el identificador de esa auditoría. Estos registros no contienen textos, fotografías ni datos de clientes o auditorías, y se usan únicamente para impedir que la prueba gratuita o el resumen de regalo se repitan creando cuentas nuevas en el mismo dispositivo. Para solicitar su eliminación, escribir a <a href="mailto:contacto@auditapp.com.ar">contacto@auditapp.com.ar</a>.</p>
     <p><strong>Registros de compras.</strong> Si el usuario compró un plan o un paquete de Créditos IA en Google Play, nuestro servidor conserva, aun después de eliminar la cuenta, el registro de cada compra verificada (producto, identificadores de la compra y del pedido que informa Google, estado, fechas del período pagado, identificador interno de la cuenta e identificador anonimizado del dispositivo), y el saldo de Créditos IA y plan vigente de la cuenta. Sirven para respetar una compra vigente si el usuario vuelve a ingresar y para atender reclamos o reembolsos. Nunca incluyen datos de tarjetas ni de medios de pago, que solo maneja Google Play. Eliminar la cuenta no cancela una suscripción: hay que cancelarla desde Google Play. Eliminar la cuenta borra igual las fotografías de la nube, aunque la suscripción siga vigente.</p>
     <p><strong>Informes de errores.</strong> Los informes de errores descritos en la sección 2.11 de la Política de Privacidad no están asociados a su cuenta, por lo que no pueden identificarse para borrarlos a pedido; Google los conserva durante 90 días y luego inicia su eliminación.</p>
   </section>
